@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Villodre Poms | Canil de Lulu da Pomerânia</title>
+<meta name="description" content="San Villodre Poms — canil especializado em Lulu da Pomerânia (Spitz Alemão Anão). Filhotes com acompanhamento veterinário e todo cuidado que sua família merece.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#2B1E26;
+    --cream:#FAF3E9;
+    --cream-2:#F2E9DB;
+    --rose:#C1707C;
+    --rose-deep:#8C4A56;
+    --gold:#B4863F;
+    --sage:#6E7B57;
+    --white:#FFFDF9;
+    --shadow: 0 20px 40px -20px rgba(43,30,38,0.35);
+    --radius: 22px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    font-family:'Manrope', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%;display:block;}
+
+  a{color:inherit; text-decoration:none;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  .eyebrow{
+    font-family:'Manrope', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--rose-deep);
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:0.95rem;
+    border:2px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn svg{width:20px;height:20px;flex-shrink:0;}
+  .btn-whats{
+    background:#2FAF63;
+    color:#fff;
+    box-shadow:0 10px 24px -10px rgba(47,175,99,0.6);
+  }
+  .btn-whats:hover{transform:translateY(-3px); box-shadow:0 16px 28px -10px rgba(47,175,99,0.7);}
+  .btn-insta{
+    background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7);
+    color:#fff;
+    box-shadow:0 10px 24px -10px rgba(238,42,123,0.5);
+  }
+  .btn-insta:hover{transform:translateY(-3px); box-shadow:0 16px 28px -10px rgba(238,42,123,0.6);}
+  .btn-outline{
+    background:transparent;
+    border:2px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-outline:hover{background:var(--ink); color:var(--cream);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(250,243,233,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(43,30,38,0.08);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo .paw{color:var(--rose-deep); font-size:1.1rem;}
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    font-weight:600;
+    font-size:0.94rem;
+  }
+  .nav-links a{position:relative; padding:6px 0;}
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0%; height:2px; background:var(--rose-deep);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-cta .btn{padding:11px 20px; font-size:0.85rem;}
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none; border:none; cursor:pointer;
+    padding:8px;
+  }
+  .burger span{width:26px; height:2px; background:var(--ink); border-radius:2px; transition:.3s;}
+
+  @media (max-width:920px){
+    .nav-links, .nav-cta .btn-outline{display:none;}
+    .burger{display:flex;}
+    .nav-cta{gap:10px;}
+    .nav-cta .btn-whats{padding:10px 16px; font-size:0.8rem;}
+    .nav-cta .btn-whats span{display:none;}
+  }
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:var(--cream);
+    border-top:1px solid rgba(43,30,38,0.08);
+    padding:10px 24px 26px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    padding:14px 0;
+    font-weight:700;
+    font-size:1.05rem;
+    border-bottom:1px solid rgba(43,30,38,0.08);
+  }
+  .mobile-menu .btn{margin-top:16px; justify-content:center;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    padding:140px 0 90px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:url('https://placedog.net/1600/2000?id=15');
+    background-size:cover;
+    background-position:center 25%;
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(43,30,38,0.15) 0%, rgba(43,30,38,0.35) 55%, rgba(43,30,38,0.88) 100%);
+  }
+  .hero-content{position:relative; z-index:2; color:var(--white); max-width:680px;}
+  .hero .eyebrow{color:#F0D4A8; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .hero .eyebrow::before{content:""; width:34px; height:1.5px; background:#F0D4A8; display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6.5vw, 4.6rem);
+    line-height:0.98;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:italic; color:#F0D4A8;}
+  .hero p.lead{
+    font-size:1.1rem;
+    max-width:520px;
+    color:#F1E7DA;
+    margin-bottom:30px;
+  }
+  .location-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,253,249,0.14);
+    border:1px solid rgba(255,253,249,0.35);
+    padding:9px 18px;
+    border-radius:100px;
+    font-size:0.85rem;
+    font-weight:600;
+    margin-bottom:28px;
+    backdrop-filter:blur(4px);
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* ---------- SCALLOP DIVIDER (signature) ---------- */
+  .scallop{
+    display:block;
+    width:100%;
+    height:34px;
+    margin-top:-1px;
+  }
+  .scallop-cream path{fill:var(--cream);}
+  .scallop-white path{fill:var(--white);}
+  .scallop-ink path{fill:var(--ink);}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--ink);
+    color:var(--cream);
+    padding:26px 0;
+  }
+  .trust .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px 40px;
+  }
+  .trust-item{
+    display:flex; align-items:center; gap:10px;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:#EAD9BE;
+  }
+  .trust-item svg{width:18px;height:18px; color:var(--gold); flex-shrink:0;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    margin-top:10px;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:1.05rem;
+    color:#4A3A40;
+  }
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+
+  /* ---------- SOBRE ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:0.85fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-imgs{position:relative; height:460px;}
+  .about-imgs img{
+    position:absolute;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    object-fit:cover;
+  }
+  .about-imgs .img-a{width:72%; height:78%; top:0; left:0;}
+  .about-imgs .img-b{
+    width:52%; height:52%; bottom:0; right:0;
+    border:6px solid var(--cream);
+  }
+  .about-text .eyebrow{margin-bottom:12px;}
+  .about-text h2{font-size:clamp(1.9rem,3.5vw,2.5rem); margin-bottom:20px;}
+  .about-text p{color:#4A3A40; margin-bottom:16px;}
+  .about-stats{
+    display:flex; gap:36px;
+    margin-top:30px;
+    padding-top:26px;
+    border-top:1px solid rgba(43,30,38,0.12);
+  }
+  .about-stats div strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:2rem;
+    color:var(--rose-deep);
+  }
+  .about-stats div span{font-size:0.82rem; color:#6b585f;}
+
+  @media (max-width:860px){
+    .about{grid-template-columns:1fr; gap:40px;}
+    .about-imgs{height:340px; order:-1;}
+  }
+
+  /* ---------- FILHOTES / GALLERY ---------- */
+  .filhotes{background:var(--white);}
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .pup-card{
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--cream-2);
+    box-shadow:var(--shadow);
+    position:relative;
+    transition:transform .3s ease;
+  }
+  .pup-card:hover{transform:translateY(-6px);}
+  .pup-card .pup-img{aspect-ratio:1/1; overflow:hidden;}
+  .pup-card .pup-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .pup-card:hover .pup-img img{transform:scale(1.06);}
+  .pup-status{
+    position:absolute; top:14px; left:14px;
+    background:var(--white);
+    padding:6px 14px;
+    border-radius:100px;
+    font-size:0.72rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--sage);
+  }
+  .pup-status.reservado{color:var(--rose-deep);}
+  .pup-body{padding:20px 22px 24px;}
+  .pup-body h3{font-size:1.15rem; margin-bottom:4px;}
+  .pup-body p{font-size:0.86rem; color:#6b585f; margin-bottom:16px;}
+  .pup-body a{
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--rose-deep);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .pup-note{
+    text-align:center;
+    margin-top:40px;
+    font-size:0.85rem;
+    color:#6b585f;
+    font-style:italic;
+  }
+
+  @media (max-width:900px){ .gallery{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .gallery{grid-template-columns:1fr; gap:20px;} }
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .diferenciais{background:var(--ink); color:var(--cream);}
+  .diferenciais .section-head p{color:#CBB9A2;}
+  .diferenciais .eyebrow{color:var(--gold);}
+  .feat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:rgba(250,243,233,0.14);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .feat{
+    background:var(--ink);
+    padding:36px 30px;
+  }
+  .feat svg{width:30px; height:30px; color:var(--gold); margin-bottom:18px;}
+  .feat h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; margin-bottom:10px; color:var(--cream);}
+  .feat p{font-size:0.9rem; color:#C9B79F;}
+
+  @media (max-width:860px){ .feat-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .feat-grid{grid-template-columns:1fr;} }
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .depo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .depo{
+    background:var(--white);
+    padding:30px 28px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border:1px dashed rgba(43,30,38,0.18);
+  }
+  .depo .stars{color:var(--gold); margin-bottom:14px; letter-spacing:2px;}
+  .depo p{font-size:0.95rem; color:#4A3A40; margin-bottom:18px;}
+  .depo .who{font-size:0.82rem; font-weight:700; color:var(--rose-deep);}
+  .depo .tag-placeholder{
+    display:inline-block;
+    margin-top:14px;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#a99;
+    background:#f2e9db;
+    padding:4px 10px;
+    border-radius:6px;
+  }
+  @media (max-width:860px){ .depo-grid{grid-template-columns:1fr; } }
+
+  /* ---------- LOCALIZAÇÃO ---------- */
+  .local{background:var(--white);}
+  .local-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .local-info .eyebrow{margin-bottom:12px;}
+  .local-info h2{font-size:clamp(1.9rem,3.5vw,2.5rem); margin-bottom:18px;}
+  .local-info p{color:#4A3A40; margin-bottom:20px;}
+  .addr-box{
+    background:var(--cream-2);
+    border-radius:16px;
+    padding:20px 24px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom:26px;
+  }
+  .addr-box svg{width:22px;height:22px; color:var(--rose-deep); flex-shrink:0; margin-top:2px;}
+  .addr-box strong{display:block; margin-bottom:4px;}
+  .addr-box span{font-size:0.88rem; color:#6b585f;}
+  .map-frame{
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    height:420px;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0;}
+  @media (max-width:860px){ .local-grid{grid-template-columns:1fr;} .map-frame{height:320px;} }
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    background:linear-gradient(135deg, var(--rose-deep), var(--ink) 75%);
+    color:var(--white);
+    text-align:center;
+    padding:100px 0;
+  }
+  .cta-final .eyebrow{color:#F0D4A8; justify-content:center; display:flex; gap:10px;}
+  .cta-final h2{color:var(--white); font-size:clamp(2rem,4.5vw,3rem); margin:14px 0 34px;}
+  .cta-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:#CBB9A2;
+    padding:60px 0 30px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(250,243,233,0.12);
+  }
+  .foot-logo{
+    font-family:'Fraunces', serif;
+    font-size:1.4rem;
+    color:var(--cream);
+    margin-bottom:14px;
+  }
+  .foot-grid p{font-size:0.88rem; line-height:1.7;}
+  .foot-col h4{
+    color:var(--cream);
+    font-size:0.82rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:16px;
+  }
+  .foot-col a{
+    display:block;
+    font-size:0.9rem;
+    margin-bottom:10px;
+    color:#CBB9A2;
+    transition:color .2s;
+  }
+  .foot-col a:hover{color:var(--cream);}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-top:24px;
+    font-size:0.78rem;
+    color:#8f7d6b;
+  }
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr; gap:30px;} .foot-bottom{flex-direction:column;} }
+
+  /* ---------- FLOATING BUTTONS ---------- */
+  .float-group{
+    position:fixed;
+    bottom:22px; right:22px;
+    z-index:90;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .float-btn{
+    width:58px; height:58px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 28px -8px rgba(0,0,0,0.35);
+    transition:transform .25s ease;
+  }
+  .float-btn:hover{transform:translateY(-3px) scale(1.05);}
+  .float-btn svg{width:27px;height:27px; color:#fff;}
+  .float-whats{
+    background:#2FAF63;
+    box-shadow:0 12px 28px -8px rgba(47,175,99,0.7);
+    animation:pulse 2.4s infinite;
+  }
+  .float-insta{
+    background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7);
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(47,175,99,0.55);}
+    70%{box-shadow:0 0 0 16px rgba(47,175,99,0);}
+    100%{box-shadow:0 0 0 0 rgba(47,175,99,0);}
+  }
+  @media (prefers-reduced-motion: reduce){ .float-whats{animation:none;} }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo"><span class="paw">🐾</span> San Villodre Poms</a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#filhotes">Filhotes</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-outline" href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-whats" id="wa-nav" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2m0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.33c0-4.52 3.68-8.2 8.24-8.2 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.8c0 4.52-3.68 8.18-8.24 8.18m4.52-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.12-.15.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre">Sobre</a>
+    <a href="#filhotes">Filhotes</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#localizacao">Localização</a>
+    <a class="btn btn-whats" id="wa-mobile" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <a class="btn btn-insta" href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener">Ver Instagram</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow">Canil especializado em Lulu da Pomerânia</p>
+    <h1>San Villodre <em>Poms</em></h1>
+    <p class="lead">Filhotes de Spitz Alemão Anão criados com carinho, acompanhamento veterinário e todo o cuidado que sua família merece — do primeiro dia ao encontro com o novo lar.</p>
+    <div class="location-chip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      São Sebastião do Caí — RS
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-whats" id="wa-hero" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2m0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.33c0-4.52 3.68-8.2 8.24-8.2 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.8c0 4.52-3.68 8.18-8.24 8.18m4.52-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.12-.15.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn-insta" href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Seguir no Instagram
+      </a>
+    </div>
+  </div>
+</section>
+<svg class="scallop scallop-cream" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0,0 Q25,30 50,0 Q75,30 100,0 Q125,30 150,0 Q175,30 200,0 Q225,30 250,0 Q275,30 300,0 Q325,30 350,0 Q375,30 400,0 Q425,30 450,0 Q475,30 500,0 Q525,30 550,0 Q575,30 600,0 Q625,30 650,0 Q675,30 700,0 Q725,30 750,0 Q775,30 800,0 Q825,30 850,0 Q875,30 900,0 Q925,30 950,0 Q975,30 1000,0 Q1025,30 1050,0 Q1075,30 1100,0 Q1125,30 1150,0 Q1175,30 1200,0 L1200,0 L0,0 Z" transform="translate(0,0) scale(1,-1) translate(0,-30)"></path></svg>
+
+<!-- ===================== TRUST STRIP ===================== -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg> Contrato de compra e venda</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg> Acompanhamento veterinário</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Vacinação em dia</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 8v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M2 8l10-6 10 6"/><path d="M12 2v10"/></svg> Pedigree</div>
+  </div>
+</div>
+
+<!-- ===================== SOBRE ===================== -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="about-imgs">
+      <img class="img-a" src="https://placedog.net/700/900?id=25" alt="Filhote de Lulu da Pomerânia — foto modelo">
+      <img class="img-b" src="https://placedog.net/500/500?id=32" alt="Filhote de Lulu da Pomerânia — foto modelo">
+    </div>
+    <div class="about-text">
+      <p class="eyebrow">Sobre o canil</p>
+      <h2>Tradição, carinho e responsabilidade em cada ninhada</h2>
+      <p>Em atividade desde 2021, o San Villodre Poms nasceu da paixão pela raça Lulu da Pomerânia (Spitz Alemão Anão). Cada filhote é criado em ambiente familiar, com socialização diária, alimentação de qualidade e acompanhamento veterinário desde o nascimento.</p>
+      <p>Nosso compromisso não termina na entrega: seguimos à disposição da família para orientar sobre cuidados, alimentação e saúde do filhote ao longo da vida — e levamos nossos filhotes para novas famílias em todo o Brasil.</p>
+      <div class="about-stats">
+        <div><strong>2021</strong><span>canil em atividade desde</span></div>
+        <div><strong>100%</strong><span>acompanhamento veterinário</span></div>
+        <div><strong>Brasil</strong><span>entrega para todo o país</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop scallop-white" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0,30 Q25,0 50,30 Q75,0 100,30 Q125,0 150,30 Q175,0 200,30 Q225,0 250,30 Q275,0 300,30 Q325,0 350,30 Q375,0 400,30 Q425,0 450,30 Q475,0 500,30 Q525,0 550,30 Q575,0 600,30 Q625,0 650,30 Q675,0 700,30 Q725,0 750,30 Q775,0 800,30 Q825,0 850,30 Q875,0 900,30 Q925,0 950,30 Q975,0 1000,30 Q1025,0 1050,30 Q1075,0 1100,30 Q1125,0 1150,30 Q1175,0 1200,30 Z"></path></svg>
+
+<!-- ===================== FILHOTES ===================== -->
+<section id="filhotes" class="filhotes">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Ninhada atual</p>
+      <h2>Filhotes disponíveis</h2>
+      <p>Fotos modelo — em breve substituídas pelas fotos reais dos nossos filhotes. Toque em "Perguntar sobre este filhote" para falar direto no WhatsApp.</p>
+    </div>
+    <div class="gallery">
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=1" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status">Disponível</span>
+        <div class="pup-body">
+          <h3>Filhote 01 — Laranja</h3>
+          <p>Macho · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre este filhote →</a>
+        </div>
+      </div>
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=4" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status">Disponível</span>
+        <div class="pup-body">
+          <h3>Filhote 02 — Creme</h3>
+          <p>Fêmea · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre este filhote →</a>
+        </div>
+      </div>
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=7" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status reservado">Reservado</span>
+        <div class="pup-body">
+          <h3>Filhote 03 — Preto e fogo</h3>
+          <p>Macho · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre a próxima ninhada →</a>
+        </div>
+      </div>
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=9" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status">Disponível</span>
+        <div class="pup-body">
+          <h3>Filhote 04 — Branco</h3>
+          <p>Fêmea · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre este filhote →</a>
+        </div>
+      </div>
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=11" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status">Disponível</span>
+        <div class="pup-body">
+          <h3>Filhote 05 — Marrom</h3>
+          <p>Macho · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre este filhote →</a>
+        </div>
+      </div>
+
+      <div class="pup-card">
+        <div class="pup-img"><img src="https://placedog.net/500/500?id=20" alt="Filhote de Lulu da Pomerânia — foto modelo"></div>
+        <span class="pup-status">Disponível</span>
+        <div class="pup-body">
+          <h3>Filhote 06 — Laranja claro</h3>
+          <p>Fêmea · foto modelo, aguardando foto real</p>
+          <a href="#" class="ask-wa">Perguntar sobre este filhote →</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="pup-note">* Substitua as fotos e descrições acima pelas informações reais de cada filhote disponível.</p>
+  </div>
+</section>
+
+<!-- ===================== DIFERENCIAIS ===================== -->
+<section id="diferenciais" class="diferenciais">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Por que escolher o San Villodre Poms</p>
+      <h2>Cuidado que se vê em cada detalhe</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
+        <h3>Acompanhamento veterinário</h3>
+        <p>Filhotes acompanhados por profissionais desde o nascimento até a entrega.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 8v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M2 8l10-6 10 6"/><path d="M12 2v10"/></svg>
+        <h3>Pedigree</h3>
+        <p>Registro genealógico disponível para nossos filhotes, com toda a documentação da linhagem.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Vacinas e vermifugação</h3>
+        <p>Carteira de vacinação atualizada e protocolo de vermifugação em dia.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+        <h3>Contrato de compra e venda</h3>
+        <p>Toda negociação formalizada, com transparência do início ao fim.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7"/><circle cx="12" cy="7" r="4"/></svg>
+        <h3>Socialização diária</h3>
+        <p>Filhotes criados em ambiente familiar, acostumados ao convívio humano.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Suporte pós-entrega</h3>
+        <p>Orientação contínua sobre cuidados, alimentação e saúde do seu novo companheiro.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 12l4-4M3 12l4 4"/><path d="M21 12l-4-4M21 12l-4 4"/></svg>
+        <h3>Entrega para todo o Brasil</h3>
+        <p>Levamos nossos filhotes com todo o cuidado necessário para novas famílias em qualquer estado do país.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>Canil ativo desde 2021</h3>
+        <p>Anos de experiência dedicados exclusivamente à criação responsável do Lulu da Pomerânia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section id="depoimentos">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Famílias San Villodre</p>
+      <h2>O que dizem sobre nós</h2>
+      <p>Nossa avaliação real está no Google Maps. Os cards abaixo são exemplos — substitua pelo texto de avaliações reais copiadas da nossa página.</p>
+    </div>
+    <div class="depo-grid">
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Cole aqui o texto de uma avaliação real, copiada da nossa página no Google Maps."</p>
+        <div class="who">Nome do cliente — Cidade</div>
+        <span class="tag-placeholder">Texto de exemplo</span>
+      </div>
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Cole aqui o texto de uma avaliação real, copiada da nossa página no Google Maps."</p>
+        <div class="who">Nome do cliente — Cidade</div>
+        <span class="tag-placeholder">Texto de exemplo</span>
+      </div>
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Cole aqui o texto de uma avaliação real, copiada da nossa página no Google Maps."</p>
+        <div class="who">Nome do cliente — Cidade</div>
+        <span class="tag-placeholder">Texto de exemplo</span>
+      </div>
+    </div>
+    <p class="pup-note">
+      <a href="https://maps.app.goo.gl/LXksgRyicTNAFSdQ7" target="_blank" rel="noopener" style="text-decoration:underline;">Ver todas as avaliações no Google Maps →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section id="localizacao" class="local">
+  <div class="wrap local-grid">
+    <div class="local-info">
+      <p class="eyebrow">Onde estamos</p>
+      <h2>Atendimento em São Sebastião do Caí — RS</h2>
+      <p>Por segurança dos animais e da família, os atendimentos e visitas acontecem apenas com hora marcada. Entre em contato pelo WhatsApp para combinarmos o melhor horário.</p>
+      <div class="addr-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div>
+          <strong>São Sebastião do Caí — RS</strong>
+          <span>Região do Vale do Caí · atendimento com hora marcada, endereço exato informado no agendamento</span>
+        </div>
+      </div>
+      <a class="btn btn-whats" id="wa-local" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2m0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.33c0-4.52 3.68-8.2 8.24-8.2 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.8c0 4.52-3.68 8.18-8.24 8.18m4.52-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.12-.15.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28"/></svg>
+        Combinar horário de visita
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=S%C3%A3o+Sebasti%C3%A3o+do+Ca%C3%AD,+RS&z=13&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa aproximado — São Sebastião do Caí, RS">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="cta-final">
+  <div class="wrap">
+    <p class="eyebrow">Pronto para conhecer seu novo companheiro?</p>
+    <h2>Fale com o San Villodre Poms agora mesmo</h2>
+    <div class="cta-actions">
+      <a class="btn btn-whats" id="wa-cta" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2m0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.33c0-4.52 3.68-8.2 8.24-8.2 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.8c0 4.52-3.68 8.18-8.24 8.18m4.52-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.12-.15.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <a class="btn btn-insta" href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        @canilsanvillodrepoms
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">🐾 San Villodre Poms</div>
+        <p>Canil especializado em Lulu da Pomerânia (Spitz Alemão Anão), localizado na região de São Sebastião do Caí — RS. Filhotes criados com cuidado, saúde e responsabilidade.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#sobre">Sobre o canil</a>
+        <a href="#filhotes">Filhotes disponíveis</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="#" id="wa-foot" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener">@canilsanvillodrepoms</a>
+        <a href="#">São Sebastião do Caí — RS</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> San Villodre Poms. Todos os direitos reservados.</span>
+      <span>Site desenvolvido com carinho para o canil.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BOTÕES FLUTUANTES ===================== -->
+<div class="float-group">
+  <a class="float-btn float-insta" href="https://www.instagram.com/canilsanvillodrepoms/" target="_blank" rel="noopener" aria-label="Abrir Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+  </a>
+  <a class="float-btn float-whats" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2m0 18.1a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.33c0-4.52 3.68-8.2 8.24-8.2 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.8c0 4.52-3.68 8.18-8.24 8.18m4.52-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.12-.15.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.24-.85.83-.85 2.02 0 1.19.87 2.34 1 2.5.12.16 1.71 2.6 4.14 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.22-.16-.47-.28"/></svg>
+  </a>
+</div>
+
+<script>
+  // ---- Config: edite aqui se o número ou a mensagem padrão mudarem ----
+  const WHATS_NUMBER = "5551998926792"; // 55 (Brasil) + 51 (DDD) + 998926792
+  const WHATS_MSG = encodeURIComponent("Olá! Vim pelo site e gostaria de saber mais sobre os filhotes San Villodre Poms 🐾");
+  const WHATS_LINK = `https://wa.me/${WHATS_NUMBER}?text=${WHATS_MSG}`;
+
+  document.querySelectorAll('#wa-nav, #wa-mobile, #wa-hero, #wa-local, #wa-cta, #wa-foot, #wa-float, .ask-wa')
+    .forEach(el => el.setAttribute('href', WHATS_LINK));
+
+  // Mobile menu toggle
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
