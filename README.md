@@ -1,2 +1,68 @@
-# san-villodre-poms
-Site para o canil San Villodre Poms
+# San Villodre Poms — site
+
+## Estrutura de arquivos
+
+```
+index.html          → estrutura/conteúdo do site
+css/style.css        → todo o visual (cores, layout, responsivo)
+js/script.js          → menu mobile, carrossel, número do WhatsApp
+img/dogs/             → fotos dos cães com nome (usadas no carrossel e nos filhotes)
+img/hero/             → foto de fundo da capa (topo do site)
+img/icons/             → ícone de patinha (favicon/logo) e avatar padrão dos depoimentos
+```
+
+Para publicar no GitHub Pages, envie **todos** esses arquivos e pastas mantendo
+essa mesma estrutura (não é só o `index.html` — o site precisa das pastas
+`css`, `js` e `img` juntas, no mesmo nível).
+
+## Onde editar cada coisa
+
+### Trocar o número de WhatsApp ou a mensagem automática
+Abra `js/script.js`, primeiras linhas:
+```js
+const WHATS_NUMBER = "5551998926792";
+const WHATS_MSG = encodeURIComponent("Olá! Vim pelo site...");
+```
+
+### Trocar a logo
+Ainda não temos a logo definitiva, então o site usa um ícone de patinha.
+Quando tiver o arquivo da logo:
+1. Coloque o arquivo em `img/icons/` (ex: `logo.png`)
+2. No `index.html`, procure os comentários `<!-- LOGO: ... -->` (aparecem no
+   cabeçalho e no rodapé) e troque o `<svg class="logo-mark">...</svg>` por:
+   `<img class="logo-mark" src="img/icons/logo.png" alt="Logo San Villodre Poms">`
+3. Para o favicon (ícone da aba do navegador), troque o arquivo
+   `img/icons/paw-icon.svg` por um ícone quadrado com a logo (formato .svg
+   ou .png funcionam), ou ajuste o `<link rel="icon" ...>` no `<head>`.
+
+### Trocar/adicionar fotos dos cães no carrossel ("Nossos cachorros")
+As fotos ficam em `img/dogs/`. Para adicionar um cão novo, copie a foto para
+essa pasta e adicione um bloco assim dentro de `<div class="carousel-track">`
+no `index.html`:
+```html
+<div class="car-slide">
+  <div class="car-photo"><img src="img/dogs/NOME-DO-ARQUIVO.jpeg" loading="lazy" alt="Nome, cão do San Villodre Poms"></div>
+  <span class="car-name">Nome</span>
+</div>
+```
+
+### Trocar as fotos e informações dos "Filhotes disponíveis"
+Procure a seção `<section id="filhotes">` no `index.html`. Cada card
+(`<div class="pup-card">`) tem a foto, o nome, uma descrição (idade, cor,
+etc — hoje é só um texto de exemplo) e o status ("Disponível"/"Reservado").
+
+### Adicionar foto e texto reais nos depoimentos
+Procure a seção `<section id="depoimentos">`. Em cada `<div class="depo">`,
+troque:
+- o texto dentro de `<p>"..."</p>` pelo comentário real (copiado do Google Maps)
+- `Nome do cliente — Cidade` pelo nome real
+- a foto: troque `src="img/icons/avatar-placeholder.svg"` pelo caminho de uma
+  foto do cliente (coloque a foto em `img/` antes)
+- pode apagar a tag `<span class="tag-placeholder">Texto de exemplo</span>`
+  depois de preencher com dados reais
+
+### Endereço / mapa
+Na seção `<section id="localizacao">`, o mapa mostra a cidade de forma
+aproximada (não o endereço exato), por segurança. Para mudar a cidade/região
+exibida, edite o `src` do `<iframe>` (troque o texto depois de `q=` pela
+localização desejada).
