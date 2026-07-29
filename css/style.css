@@ -119,7 +119,7 @@ header{
   align-items:center;
   gap:10px;
 }
-.logo .logo-mark{width:28px; height:28px; color:var(--rose-deep); flex-shrink:0;}
+.logo .logo-mark{width:32px; height:32px; object-fit:contain; flex-shrink:0;}
 .nav-links{
   display:flex;
   align-items:center;
@@ -359,7 +359,9 @@ section{padding:100px 0;}
 @media (max-width:560px){ .gallery{grid-template-columns:1fr; gap:20px;} }
 
 /* ---------- DIFERENCIAIS ---------- */
-.diferenciais{background:var(--ink); color:var(--cream);}
+.diferenciais{background:var(--ink); color:var(--cream); padding:60px 0;}
+.diferenciais .section-head{margin-bottom:34px;}
+.diferenciais .section-head h2{font-size:clamp(2.3rem, 5vw, 3.4rem);}
 .diferenciais .section-head p{color:#CBB9A2;}
 .diferenciais .eyebrow{color:var(--gold);}
 .feat-grid{
@@ -422,10 +424,23 @@ section{padding:100px 0;}
   padding:4px 10px;
   border-radius:6px;
 }
+.depo-photo{
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--cream-2);
+}
+.depo-photo img{width:100%; height:170px; object-fit:cover; display:block;}
 @media (max-width:860px){ .depo-grid{grid-template-columns:1fr; } }
 
-/* ---------- CARROSSEL DE CACHORROS ---------- */
+/* ---------- CARROSSEL DE CACHORROS / CLIENTES ---------- */
 .dogs-carousel{background:var(--cream-2); padding-bottom:70px;}
+.clients-carousel{background:var(--white);}
+.car-sub{
+  display:block;
+  margin-top:2px;
+  font-size:0.8rem;
+  color:#6b585f;
+}
 .carousel-wrap{
   position:relative;
   max-width:1180px;
@@ -581,7 +596,7 @@ footer{
   align-items:center;
   gap:10px;
 }
-.foot-logo .logo-mark{width:26px; height:26px; color:var(--gold); flex-shrink:0;}
+.foot-logo .logo-mark{width:28px; height:28px; object-fit:contain; flex-shrink:0;}
 .foot-grid p{font-size:0.88rem; line-height:1.7;}
 .foot-col h4{
   color:var(--cream);

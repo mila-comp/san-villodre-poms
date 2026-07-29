@@ -32,14 +32,16 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ============================================================
-// CARROSSEL "NOSSOS CACHORROS"
+// CARROSSÉIS (funciona para "Nossos cachorros" e "Nossos clientes")
 // ============================================================
-const track = document.getElementById('dogsTrack');
-const prevBtn = document.getElementById('carPrev');
-const nextBtn = document.getElementById('carNext');
-const progressBar = document.getElementById('carProgressBar');
+function initCarousel(trackId, prevId, nextId, progressId) {
+  const track = document.getElementById(trackId);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  const progressBar = document.getElementById(progressId);
 
-if (track) {
+  if (!track) return;
+
   const scrollByAmount = () => {
     const slide = track.querySelector('.car-slide');
     if (!slide) return track.clientWidth * 0.8;
@@ -66,3 +68,6 @@ if (track) {
   window.addEventListener('resize', updateProgress);
   updateProgress();
 }
+
+initCarousel('dogsTrack', 'carPrev', 'carNext', 'carProgressBar');
+initCarousel('clientsTrack', 'clientsPrev', 'clientsNext', 'clientsProgressBar');

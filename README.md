@@ -56,10 +56,18 @@ Procure a seção `<section id="depoimentos">`. Em cada `<div class="depo">`,
 troque:
 - o texto dentro de `<p>"..."</p>` pelo comentário real (copiado do Google Maps)
 - `Nome do cliente — Cidade` pelo nome real
-- a foto: troque `src="img/icons/avatar-placeholder.svg"` pelo caminho de uma
-  foto do cliente (coloque a foto em `img/` antes)
-- pode apagar a tag `<span class="tag-placeholder">Texto de exemplo</span>`
-  depois de preencher com dados reais
+- o avatar: troque `src="img/icons/avatar-placeholder.svg"` pelo caminho de
+  uma foto do cliente (coloque a foto em `img/` antes)
+- a foto da postagem: troque o `src` dentro de `<div class="depo-photo">`
+  pelo print/foto real da avaliação (hoje está usando fotos de exemplo da
+  pasta `img/odogs/`)
+
+### Trocar as fotos do carrossel "Nossos clientes e seus companheiros"
+Procure a seção `<section id="clientes">`. Cada `<div class="car-slide">`
+tem uma foto de exemplo (pasta `img/odogs/`), o nome do cliente e o nome do
+cachorro — troque os três pelos dados reais de cada família. Para adicionar
+mais uma família, copie um dos blocos e cole dentro de
+`<div class="carousel-track" id="clientsTrack">`.
 
 ### Endereço / mapa
 Na seção `<section id="localizacao">`, o mapa mostra a cidade de forma
