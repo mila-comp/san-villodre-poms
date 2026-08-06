@@ -180,7 +180,7 @@ header{
 }
 .hero-bg{
   position:absolute; inset:0;
-  background-image:url('../img/hero/hero-cachorros.jpeg');
+  background-image:url('../img/hero/hero-cachorros.webp');
   background-size:cover;
   background-position:center 35%;
 }
