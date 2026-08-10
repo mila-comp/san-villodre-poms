@@ -74,3 +74,33 @@ Na seção `<section id="localizacao">`, o mapa mostra a cidade de forma
 aproximada (não o endereço exato), por segurança. Para mudar a cidade/região
 exibida, edite o `src` do `<iframe>` (troque o texto depois de `q=` pela
 localização desejada).
+
+## Arquivo `_headers` (segurança)
+
+Esse arquivo, na raiz do projeto, diz à Cloudflare quais regras extras de
+segurança mandar em toda resposta do site. Não precisa mexer nele — só
+saber o que cada linha faz:
+
+- **X-Frame-Options: SAMEORIGIN**
+  Impede que outro site "roube" o nosso e mostre ele escondido dentro de um
+  iframe deles (usado em golpes de clique).
+
+- **X-Content-Type-Options: nosniff**
+  Impede que o navegador tente adivinhar o tipo de um arquivo de um jeito
+  perigoso.
+
+- **Referrer-Policy: strict-origin-when-cross-origin**
+  Controla quanta informação o navegador entrega para outros sites quando
+  alguém clica num link saindo do nosso site.
+
+- **Permissions-Policy: geolocation=(), microphone=(), camera=()**
+  Bloqueia de cara qualquer pedido de acesso à câmera, microfone e
+  localização — coisas que o site nunca usa.
+
+- **Content-Security-Policy**
+  A regra mais importante: define de onde o site pode carregar coisas
+  (fontes do Google, o mapa do Google, imagens, etc.) e bloqueia qualquer
+  script estranho de rodar aqui dentro.
+
+Para testar se está tudo ativo: acesse securityheaders.com e cole o link do
+site publicado.
